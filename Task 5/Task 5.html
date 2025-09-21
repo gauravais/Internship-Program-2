@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Live Crypto Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/luxon"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-luxon"></script>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body class="bg-gray-900 text-white font-sans transition-all" id="body">
+    <div class="container mx-auto p-6">
+      <div class="flex justify-between items-center mb-6">
+        <h1 class="text-3xl font-bold">🌐 Live Crypto Dashboard</h1>
+        <button
+          onclick="toggleDarkMode()"
+          class="bg-purple-600 hover:bg-purple-700 px-4 py-2 rounded transition"
+        >
+          🌓 Toggle Theme
+        </button>
+      </div>
+
+      <!-- Crypto Converter -->
+      <div class="bg-gray-800 p-4 rounded-xl shadow mb-8">
+        <h2 class="text-2xl font-semibold mb-4">🔁 Crypto Converter</h2>
+        <div class="flex flex-col md:flex-row gap-4 items-center">
+          <input
+            id="amount"
+            type="number"
+            placeholder="Amount"
+            class="w-full md:w-1/4 p-2 rounded bg-gray-700 text-white"
+          />
+          <select
+            id="from-coin"
+            class="w-full md:w-1/4 p-2 rounded bg-gray-700 text-white"
+          ></select>
+          <select
+            id="to-coin"
+            class="w-full md:w-1/4 p-2 rounded bg-gray-700 text-white"
+          ></select>
+          <button
+            onclick="convertCurrency()"
+            class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded"
+          >
+            Convert
+          </button>
+        </div>
+        <p id="conversion-result" class="mt-4 text-lg"></p>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="mb-4">
+        <input
+          id="searchInput"
+          oninput="filterCoins()"
+          type="text"
+          placeholder="Search Coin..."
+          class="w-full p-3 rounded bg-gray-800 text-white placeholder-gray-400"
+        />
+      </div>
+
+      <!-- Top Gainers / Losers Toggle -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
+        <div class="bg-green-800 p-4 rounded-xl cursor-pointer">
+          <h2 class="text-xl font-semibold mb-2">🚀 Top Gainers</h2>
+          <ul id="gainers" class="space-y-1"></ul>
+        </div>
+        <div class="bg-red-800 p-4 rounded-xl cursor-pointer">
+          <h2 class="text-xl font-semibold mb-2">📉 Top Losers</h2>
+          <ul id="losers" class="space-y-1"></ul>
+        </div>
+      </div>
+
+      <!-- Live Crypto Cards -->
+      <div
+        id="crypto-container"
+        class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6"
+      ></div>
+
+      <!-- News Feed -->
+      <div class="mt-10">
+        <h2 class="text-2xl font-semibold mb-4">📰 Latest Crypto News</h2>
+        <ul id="news-feed" class="space-y-3 text-blue-300"></ul>
+      </div>
+    </div>
+
+    <!-- Modal -->
+    <div
+      id="modal"
+      class="fixed inset-0 bg-black bg-opacity-70 hidden items-center justify-center z-50"
+    >
+      <div class="bg-gray-900 p-6 rounded-lg w-11/12 max-w-4xl relative">
+        <button
+          onclick="closeModal()"
+          class="absolute top-2 right-4 text-purple-500 text-2xl"
+        >
+          &times;
+        </button>
+        <h2 id="modal-title" class="text-xl font-bold mb-4"></h2>
+        <canvas id="modal-chart" height="300"></canvas>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>

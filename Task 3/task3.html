@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Web Development - Task 3</title>
+    <link rel="stylesheet" href="style.css">
+    </head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container container">
+            <a href="#" class="logo">Task 3</a>
+            <ul class="nav-menu">
+                <li><a href="#quiz" class="nav-link active">🧠 Quiz</a></li>
+                <li><a href="#api" class="nav-link">🌐 Live Data</a></li>
+                <li><a href="#about" class="nav-link">ℹ️ About</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="content-grid">
+                <!-- Interactive Quiz Section -->
+                <div class="content-card">
+                    <h2>🧠 Web Development Quiz</h2>
+                    
+                    <div class="quiz-container">
+                        <!-- Progress Bar -->
+                        <div class="quiz-progress">
+                            <div class="quiz-progress-bar" id="progressBar"></div>
+                        </div>
+                        
+                        <!-- Question Counter -->
+                        <div class="question-counter" id="questionCounter">
+                            Question 1 of 10
+                        </div>
+                        
+                        <!-- Quiz Content -->
+                        <div id="quizContent">
+                            <div class="question" id="questionText">
+                                Loading question...
+                            </div>
+                            
+                            <div class="options" id="optionsContainer">
+                                <!-- Options will be loaded dynamically -->
+                            </div>
+                            
+                            <div class="quiz-buttons">
+                                <button class="quiz-btn secondary" id="prevBtn" disabled>
+                                    ← Previous
+                                </button>
+                                <button class="quiz-btn" id="nextBtn" disabled>
+                                    Next →
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Quiz Results -->
+                        <div id="quizResults" style="display: none;">
+                            <div class="quiz-score">
+                                <div class="score-number" id="finalScore">0%</div>
+                                <div class="score-message" id="scoreMessage">Complete the quiz to see your results!</div>
+                                <div style="margin-top: 1rem;">
+                                    <span id="correctAnswers">0</span> out of <span id="totalQuestions">10</span> correct
+                                </div>
+                            </div>
+                            
+                            <div class="quiz-buttons">
+                                <button class="quiz-btn" id="restartQuiz">
+                                    🔄 Take Quiz Again
+                                </button>
+                                <button class="quiz-btn secondary" id="reviewAnswers">
+                                    📝 Review Answers
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- API Data Display Section -->
+                <div class="content-card">
+                    <h2>🌐 Live API Data</h2>
+                    
+                    <div class="api-section">
+                        <!-- API Controls -->
+                        <div class="api-controls">
+                            <button class="api-btn" id="loadWeatherBtn">
+                                🌤️ Get Weather
+                            </button>
+                            <button class="api-btn" id="loadJokeBtn">
+                                😄 Get Joke
+                            </button>
+                            <button class="api-btn" id="loadQuoteBtn">
+                                💭 Get Quote
+                            </button>
+                            <button class="api-btn secondary" id="clearDataBtn">
+                                🗑️ Clear All
+                            </button>
+                        </div>
+                        
+                        <!-- Data Display Area -->
+                        <div id="dataContainer">
+                            <div style="text-align: center; color: var(--light-gray); padding: 3rem;">
+                                <p>Click the buttons above to fetch live data from various APIs</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

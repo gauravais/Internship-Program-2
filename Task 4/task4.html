@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Task 4</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="header">
+        <div class="container">
+            <nav class="nav">
+                <div class="logo">Task 4</div>
+                <button class="nav-btn active" onclick="showSection('about')">About</button>
+                <button class="nav-btn" onclick="showSection('products')">Projects</button>
+                <button class="nav-btn" onclick="showSection('contact')">Contact</button>
+            </nav>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- About Section -->
+        <div id="about" class="section active">
+            <div class="section-title">
+                <h1>Portfolio Overview</h1>
+                <p>"In a world where everyone wears a mask, it's a privilege to see a soul." - Professional web development showcase</p>
+            </div>
+            
+            <div class="about-content">
+                <div class="about-avatar">👨‍💻</div>
+                
+                <div class="about-card">
+                    <h2>Task 4: Full Project Implementation</h2>
+                    <p>This portfolio demonstrates advanced web development capabilities through three core objectives, built with clean design principles inspired by professional websites.</p>
+                    
+                    <p>Each section showcases different aspects of modern web development, from responsive design patterns to interactive user interfaces and data persistence solutions.</p>
+                </div>
+                
+                <div class="objectives-grid">
+                    <div class="objective-item">
+                        <h3>✅ Professional Portfolio</h3>
+                        <p>Multi-page responsive website with clean navigation and modern design.</p>
+                    </div>
+                    <div class="objective-item">
+                        <h3>✅ Product Filtering</h3>
+                        <p>Advanced e-commerce interface with real-time filtering and sorting.</p>
+                    </div>
+                    <div class="objective-item">
+                        <h3>✅ Notes with Storage</h3>
+                        <p>Complete CRUD application with persistent local storage.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Products Section -->
+        <div id="products" class="section">
+            <div class="section-title">
+                <h1>Product Showcase</h1>
+                <p>Advanced filtering and sorting system with clean design</p>
+            </div>
+            
+            <div class="products-wrapper">
+                <div class="products-layout">
+                    <div class="filters-sidebar">
+                        <button class="clear-all-btn" onclick="clearFilters()">Clear All Filters</button>
+                        
+                        <div class="filter-group">
+                            <div class="filter-title">Categories</div>
+                            <div class="filter-item">
+                                <input type="checkbox" id="cat-clothing" value="clothing" onchange="applyFilters()">
+                                <label for="cat-clothing">Clothing</label>
+                            </div>
+                            <div class="filter-item">
+                                <input type="checkbox" id="cat-shoes" value="shoes" onchange="applyFilters()">
+                                <label for="cat-shoes">Shoes</label>
+                            </div>
+                            <div class="filter-item">
+                                <input type="checkbox" id="cat-accessories" value="accessories" onchange="applyFilters()">
+                                <label for="cat-accessories">Accessories</label>
+                            </div>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <div class="filter-title">Brands</div>
+                            <div class="filter-item">
+                                <input type="checkbox" id="brand-nike" value="Nike" onchange="applyFilters()">
+                                <label for="brand-nike">Nike</label>
+                            </div>
+                            <div class="filter-item">
+                                <input type="checkbox" id="brand-adidas" value="Adidas" onchange="applyFilters()">
+                                <label for="brand-adidas">Adidas</label>
+                            </div>
+                            <div class="filter-item">
+                                <input type="checkbox" id="brand-zara" value="Zara" onchange="applyFilters()">
+                                <label for="brand-zara">Zara</label>
+                            </div>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <div class="filter-title">Price Range</div>
+                            <div class="filter-item">
+                                <input type="checkbox" id="price-low" value="low" onchange="applyFilters()">
+                                <label for="price-low">Under ₹1000</label>
+                            </div>
+                            <div class="filter-item">
+                                <input type="checkbox" id="price-mid" value="mid" onchange="applyFilters()">
+                                <label for="price-mid">₹1000 - ₹3000</label>
+                            </div>
+                            <div class="filter-item">
+                                <input type="checkbox" id="price-high" value="high" onchange="applyFilters()">
+                                <label for="price-high">Above ₹3000</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="products-main">
+                        <div class="products-header">
+                            <div class="products-count" id="productCount">Showing 8 Products</div>
+                            <select class="sort-select" onchange="sortProducts(this.value)">
+                                <option value="name">Sort by Name</option>
+                                <option value="price-low">Price: Low to High</option>
+                                <option value="price-high">Price: High to Low</option>
+                                <option value="rating">Rating</option>
+                            </select>
+                        </div>
+                        
+                        <div class="products-grid" id="productsGrid">
+                            <!-- Products loaded by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Section -->
+        <div id="contact" class="section">
+            <div class="section-title">
+                <h1>Get In Touch</h1>
+                <p>Contact form and notes application with local storage</p>
+            </div>
+            
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <h2>Contact Form</h2>
+                    <form onsubmit="submitForm(event)">
+                        <div class="form-group">
+                            <label>Your Name</label>
+                            <input type="text" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Your Message</label>
+                            <textarea rows="4" required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Send Message</button>
+                    </form>
+                    <div id="formMessages"></div>
+                </div>
+                
+                <div class="notes-card">
+                    <h2>Notes App</h2>
+                    <div class="notes-stats">
+                        Total Notes: <span id="noteCount">0</span> • Saved Locally
+                    </div>
+                    
+                    <div class="notes-input">
+                        <input type="text" class="note-input" id="noteInput" placeholder="Write your note..." maxlength="200">
+                        <button class="add-note-btn" onclick="addNote()">Add</button>
+                    </div>
+                    
+                    <div class="notes-list" id="notesList">
+                        <!-- Notes loaded by JavaScript -->
+                    </div>
+                    
+                    <button class="clear-all-btn" onclick="clearAllNotes()" style="margin-top: 25px;">
+                        Clear All Notes
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
